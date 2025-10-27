@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Wildvine project - Animal Charity Organization </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🦁 WildVine Project</div>
+        <ul class="nav-links">
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#donation">Donate</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="donate-btn-nav" onclick="openDonationModal()">Donate Now</button></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tagline">Welcome to Wildvine</div>
+            <h1>Give Love for Saving World Animals</h1>
+            <p>Join our mission to protect endangered species and preserve natural habitats. Every contribution makes a real difference in the lives of animals around the world.</p>
+            <button class="donate-btn" onclick="openDonationModal()">❤️ Donation</button>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <div class="mission-content">
+            <div class="mission-text">
+                <h3>Our Mission</h3>
+                <p>At Wildvine, we are dedicated to protecting and preserving wildlife across the globe. Our mission is to create a sustainable future where humans and animals coexist harmoniously.</p>
+                <p>We work tirelessly to combat poaching, habitat destruction, and climate change. Through education, conservation, and community engagement, we're making a tangible difference in animal welfare.</p>
+                <p>With your support, we've already helped protect over 50,000 animals and restored 10,000 acres of natural habitat.</p>
+            </div>
+            <div class="mission-image"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>50K+</h2>
+                <p>Animals Protected</p>
+            </div>
+            <div class="stat-item">
+                <h2>10K+</h2>
+                <p>Acres Restored</p>
+            </div>
+            <div class="stat-item">
+                <h2>150+</h2>
+                <p>Species Saved</p>
+            </div>
+            <div class="stat-item">
+                <h2>25K+</h2>
+                <p>Active Supporters</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <h2 class="section-title">Our Programs</h2>
+        <p class="section-subtitle">Discover the initiatives making a real impact</p>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">🌍</div>
+                <h3>Habitat Conservation</h3>
+                <p>We protect and restore natural habitats, ensuring animals have safe spaces to thrive.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🚫</div>
+                <h3>Anti-Poaching Patrols</h3>
+                <p>Our trained teams work 24/7 to prevent illegal hunting and trafficking.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">📚</div>
+                <h3>Education & Awareness</h3>
+                <p>We educate communities about conservation and sustainable living.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🏥</div>
+                <h3>Wildlife Rescue</h3>
+                <p>Our centers provide medical care for injured and endangered animals.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🔬</div>
+                <h3>Research & Science</h3>
+                <p>We fund research to understand animal behavior and conservation.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🤝</div>
+                <h3>Community Partnerships</h3>
+                <p>We work with locals to create sustainable, wildlife-friendly livelihoods.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section class="donation" id="donation">
+        <h2 class="section-title">Ways to Support Us</h2>
+        <p class="section-subtitle">Choose how you'd like to make a difference</p>
+        <div class="donation-methods">
+            <div class="donation-method">
+                <h3>One-Time Donation</h3>
+                <p>Support immediate rescue operations and habitat restoration.</p>
+                <button onclick="openDonationModal('one-time')">Donate Now</button>
+            </div>
+            <div class="donation-method">
+                <h3>Monthly Supporter</h3>
+                <p>Provide consistent help for long-term conservation programs.</p>
+                <button onclick="openDonationModal('monthly')">Join Monthly</button>
+            </div>
+            <div class="donation-method">
+                <h3>Sponsor an Animal</h3>
+                <p>Support the care of a specific endangered animal species.</p>
+                <button onclick="openDonationModal('sponsor')">Sponsor Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have questions? We'd love to hear from you</p>
+        <div class="contact-container">
+            <form onsubmit="handleContactSubmit(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Wildvine - Animal Charity Organization. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#mission">About Us</a>
+            <a href="#programs">Programs</a>
+            <a href="#donation">Donate</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <!-- Donation Modal -->
+    <div id="donationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDonationModal()">&times;</span>
+            <h2>Support Wildvine</h2>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="number" placeholder="Donation Amount ($)" required>
+            <textarea placeholder="Message (optional)" rows="3"></textarea>
+            <button>Submit Donation</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

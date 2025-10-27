@@ -1,0 +1,523 @@
+/* ========== RESET & VARIABLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #7ec850;
+    --dark-bg: #1a1a1a;
+    --text-light: #ffffff;
+    --text-muted: #b0b0b0;
+    --accent-dark: #0d0d0d;
+}
+
+/* ========== GLOBAL STYLES ========== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-light);
+    background-color: var(--dark-bg);
+    line-height: 1.6;
+}
+
+/* ========== NAVIGATION ========== */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(26, 26, 26, 0.95);
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary-green);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: var(--primary-green);
+}
+
+.donate-btn-nav {
+    background-color: var(--primary-green);
+    color: var(--dark-bg);
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.donate-btn-nav:hover {
+    background-color: #6ab83a;
+    transform: translateY(-2px);
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 100%),
+        url('https://images.unsplash.com/photo-1484406566174-9da000fda645?w=1200&h=1200&fit=crop') center/cover;
+    display: flex;
+    align-items: center;
+    padding: 5rem 5%;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-tagline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-green);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-tagline::before {
+    content: '~';
+    font-size: 1.2rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.donate-btn {
+    background-color: var(--primary-green);
+    color: var(--dark-bg);
+    padding: 1rem 2rem;
+    border: 2px solid var(--primary-green);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.donate-btn:hover {
+    background-color: transparent;
+    color: var(--primary-green);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(126, 200, 80, 0.3);
+}
+
+/* ========== SECTION GLOBAL ========== */
+section {
+    padding: 5rem 5%;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* ========== MISSION SECTION ========== */
+.mission {
+    background-color: var(--accent-dark);
+}
+
+.mission-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mission-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-green);
+}
+
+.mission-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.mission-image {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, rgba(126, 200, 80, 0.2) 0%, rgba(126, 200, 80, 0.1) 100%),
+        url('https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600&h=400&fit=crop') center/cover;
+    border-radius: 8px;
+    border: 2px solid var(--primary-green);
+}
+
+/* ========== PROGRAMS SECTION ========== */
+.programs {
+    background-color: var(--dark-bg);
+}
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.program-card {
+    background-color: var(--accent-dark);
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-green);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.program-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(126, 200, 80, 0.2);
+}
+
+.program-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.program-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-green);
+}
+
+.program-card p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ========== DONATION SECTION ========== */
+.donation {
+    background: linear-gradient(135deg, rgba(126, 200, 80, 0.1) 0%, rgba(126, 200, 80, 0.05) 100%);
+}
+
+.donation-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.donation-method {
+    background-color: var(--accent-dark);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.donation-method:hover {
+    border-color: var(--primary-green);
+    box-shadow: 0 10px 30px rgba(126, 200, 80, 0.2);
+}
+
+.donation-method h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--primary-green);
+}
+
+.donation-method p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.donation-method button {
+    background-color: var(--primary-green);
+    color: var(--dark-bg);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.donation-method button:hover {
+    background-color: #6ab83a;
+    transform: scale(1.05);
+}
+
+/* ========== STATS SECTION ========== */
+.stats {
+    background-color: var(--accent-dark);
+    padding: 3rem 5%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.stat-item h2 {
+    font-size: 2.5rem;
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.stat-item p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* ========== CONTACT SECTION ========== */
+.contact {
+    background-color: var(--accent-dark);
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    background-color: var(--dark-bg);
+    border: 1px solid var(--primary-green);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-family: inherit;
+}
+
+.contact button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary-green);
+    color: var(--dark-bg);
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact button:hover {
+    background-color: #6ab83a;
+}
+
+/* ========== FOOTER ========== */
+footer {
+    background-color: var(--accent-dark);
+    padding: 2rem 5%;
+    text-align: center;
+    border-top: 1px solid rgba(126, 200, 80, 0.2);
+}
+
+footer p {
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--primary-green);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--text-light);
+}
+
+/* ========== MODAL ========== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: var(--accent-dark);
+    margin: 5% auto;
+    padding: 2rem;
+    border: 2px solid var(--primary-green);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    color: var(--text-light);
+    float: right;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: var(--primary-green);
+}
+
+.modal h2 {
+    color: var(--primary-green);
+    margin-bottom: 1rem;
+}
+
+.modal input,
+.modal textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    background-color: var(--dark-bg);
+    border: 1px solid var(--primary-green);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-family: inherit;
+}
+
+.modal input::placeholder,
+.modal textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.modal button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary-green);
+    color: var(--dark-bg);
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal button:hover {
+    background-color: #6ab83a;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero {
+        padding: 3rem 5%;
+        margin-top: 80px;
+    }
+
+    .mission-content {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .hero-tagline {
+        font-size: 0.85rem;
+    }
+}
